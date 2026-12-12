@@ -1,0 +1,362 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedEmail() && request.auth.uid == userId;
+    }
+
+    function isAuthorizedAdminEmail() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'uzairofficials001@gmail.com' ||
+        request.auth.token.email == 'telcamarketing@gmail.com'
+      );
+    }
+
+    function isSuperAdmin() {
+      return isVerifiedEmail() && (
+        isAuthorizedAdminEmail() ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidUserPublicDoc(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'businessName', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'businessName', 'status', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid.size() >= 4
+        && data.uid.size() <= 128
+        && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 120
+        && data.businessName is string
+        && data.businessName.size() <= 140
+        && data.status is string
+        && data.status in ['active', 'suspended']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'provider', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'provider', 'updatedAt'])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid.size() >= 4
+        && data.uid.size() <= 128
+        && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 160
+        && data.provider is string
+        && data.provider in ['google', 'email']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminEntry(data, adminId) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'role', 'createdAt'])
+        && data.uid is string
+        && data.uid == adminId
+        && data.uid.size() >= 4
+        && data.uid.size() <= 128
+        && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.email is string
+        && (data.email == 'uzairofficials001@gmail.com' || data.email == 'telcamarketing@gmail.com')
+        && data.email.size() <= 160
+        && data.role == 'super_admin'
+        && data.createdAt is timestamp;
+    }
+
+    function isValidLeadInquiry(data, inquiryId) {
+      return data.keys().hasAll([
+          'id', 'referenceId', 'sourceType', 'formSlug', 'fullName', 'businessName',
+          'email', 'phoneNumber', 'industry', 'city', 'country', 'service',
+          'challenge', 'monthlyBudget', 'message', 'landingPage', 'utmSource',
+          'utmMedium', 'utmCampaign', 'status', 'notes', 'archived', 'submittedByUid',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'referenceId', 'sourceType', 'formSlug', 'fullName', 'businessName',
+          'email', 'phoneNumber', 'industry', 'city', 'country', 'service',
+          'challenge', 'monthlyBudget', 'message', 'landingPage', 'utmSource',
+          'utmMedium', 'utmCampaign', 'status', 'notes', 'archived', 'submittedByUid',
+          'createdAt', 'updatedAt'
+        ])
+        && data.id is string
+        && data.id == inquiryId
+        && data.id.size() >= 4
+        && data.id.size() <= 128
+        && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.referenceId is string
+        && data.referenceId.size() >= 4
+        && data.referenceId.size() <= 64
+        && data.referenceId.matches('^[A-Z0-9\\-]+$')
+        && data.sourceType is string
+        && data.sourceType in ['contact_form', 'free_audit', 'free_consultation', 'custom_inquiry', 'other_form']
+        && data.formSlug is string
+        && data.formSlug.size() >= 1
+        && data.formSlug.size() <= 80
+        && data.fullName is string
+        && data.fullName.size() >= 2
+        && data.fullName.size() <= 120
+        && data.businessName is string
+        && data.businessName.size() <= 140
+        && data.email is string
+        && data.email.size() <= 160
+        && data.phoneNumber is string
+        && data.phoneNumber.size() <= 32
+        && data.industry is string
+        && data.industry.size() <= 100
+        && data.city is string
+        && data.city.size() <= 100
+        && data.country is string
+        && data.country.size() >= 1
+        && data.country.size() <= 60
+        && data['service'] is string
+        && data['service'].size() <= 80
+        && data.challenge is string
+        && data.challenge.size() <= 1500
+        && data.monthlyBudget is string
+        && data.monthlyBudget.size() <= 80
+        && data.message is string
+        && data.message.size() <= 1500
+        && data.landingPage is string
+        && data.landingPage.size() >= 1
+        && data.landingPage.size() <= 200
+        && data.utmSource is string
+        && data.utmSource.size() <= 100
+        && data.utmMedium is string
+        && data.utmMedium.size() <= 100
+        && data.utmCampaign is string
+        && data.utmCampaign.size() <= 120
+        && data.status is string
+        && data.status in ['New', 'Contacted', 'Qualified', 'Meeting Scheduled', 'Converted', 'Not Interested', 'Spam']
+        && data.notes is string
+        && data.notes.size() <= 2000
+        && data.archived is bool
+        && data.submittedByUid is string
+        && data.submittedByUid.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMarketingPackage(data, packageId) {
+      return data.keys().hasAll([
+          'id', 'category', 'name', 'monthlyFeeDisplay', 'billingNote',
+          'summary', 'popular', 'orderIndex', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'category', 'name', 'monthlyFeeDisplay', 'billingNote',
+          'summary', 'popular', 'orderIndex', 'updatedAt'
+        ])
+        && data.id is string
+        && data.id == packageId
+        && data.id.size() >= 2
+        && data.id.size() <= 80
+        && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.category is string
+        && data.category in ['meta', 'google', 'bundle']
+        && data.name is string
+        && data.name.size() >= 2
+        && data.name.size() <= 120
+        && data.monthlyFeeDisplay is string
+        && data.monthlyFeeDisplay.size() >= 1
+        && data.monthlyFeeDisplay.size() <= 80
+        && data.billingNote is string
+        && data.billingNote.size() <= 200
+        && data.summary is string
+        && data.summary.size() >= 1
+        && data.summary.size() <= 1000
+        && data.popular is bool
+        && data.orderIndex is number
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSetting(data, settingKey) {
+      return data.keys().hasAll([
+          'key', 'companyName', 'slogan', 'email', 'whatsappDisplay', 'location', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'key', 'companyName', 'slogan', 'email', 'whatsappDisplay', 'location', 'updatedAt'
+        ])
+        && data.key is string
+        && data.key == settingKey
+        && data.key.size() >= 2
+        && data.key.size() <= 64
+        && data.key.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.companyName is string
+        && data.companyName.size() >= 1
+        && data.companyName.size() <= 120
+        && data.slogan is string
+        && data.slogan.size() <= 200
+        && data.email is string
+        && data.email.size() <= 160
+        && data.whatsappDisplay is string
+        && data.whatsappDisplay.size() <= 40
+        && data.location is string
+        && data.location.size() <= 120
+        && data.updatedAt is timestamp;
+    }
+
+    // Startup connection test document (single-doc get only)
+    match /test/connection {
+      allow get: if true;
+      allow list, create, update, delete: if false;
+    }
+
+    // Public user profile doc (PII excluded)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isSuperAdmin());
+      allow list: if isSuperAdmin();
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPublicDoc(incoming(), userId)
+        && incoming().status == 'active'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isValidUserPublicDoc(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isSuperAdmin()
+          || (
+            isOwner(userId)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'businessName', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(userId) && isSuperAdmin();
+
+      // Split Collection PII (strictly owner or Super Admin)
+      match /private/{infoId} {
+        allow get: if isValidId(userId) && isValidId(infoId) && (isOwner(userId) || isSuperAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isSuperAdmin());
+        allow create: if isValidId(userId)
+          && isValidId(infoId)
+          && isOwner(userId)
+          && isValidUserPrivateInfo(incoming(), userId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(infoId)
+          && isValidUserPrivateInfo(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && (
+            isSuperAdmin()
+            || (
+              isOwner(userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'provider', 'updatedAt'])
+            )
+          );
+        allow delete: if isValidId(userId) && isValidId(infoId) && isSuperAdmin();
+      }
+    }
+
+    // Super Admin directory (strictly locked to verified owner emails)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isSuperAdmin() || (isAuthorizedAdminEmail() && request.auth.uid == adminId));
+      allow list: if isSuperAdmin();
+      allow create: if isValidId(adminId)
+        && isAuthorizedAdminEmail()
+        && request.auth.uid == adminId
+        && isValidAdminEntry(incoming(), adminId)
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // Lead Inquiries CRM Dataset (write-only for public submissions, read/manage strictly Super Admin)
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isSuperAdmin();
+      allow list: if isSuperAdmin();
+      allow create: if isValidId(inquiryId)
+        && isValidLeadInquiry(incoming(), inquiryId)
+        && incoming().status == 'New'
+        && incoming().archived == false
+        && incoming().notes == ''
+        && (incoming().submittedByUid == '' || (isSignedIn() && incoming().submittedByUid == request.auth.uid))
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(inquiryId)
+        && isSuperAdmin()
+        && isValidLeadInquiry(incoming(), inquiryId)
+        && incoming().id == existing().id
+        && incoming().referenceId == existing().referenceId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName', 'businessName', 'email', 'phoneNumber', 'industry', 'city',
+          'service', 'challenge', 'monthlyBudget', 'message', 'status', 'notes',
+          'archived', 'updatedAt'
+        ]);
+      allow delete: if isValidId(inquiryId) && isSuperAdmin();
+    }
+
+    // Public Marketing Packages Dataset
+    match /site_packages/{packageId} {
+      allow get: if isValidId(packageId);
+      allow list: if isSuperAdmin();
+      allow create: if isValidId(packageId)
+        && isSuperAdmin()
+        && isValidMarketingPackage(incoming(), packageId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(packageId)
+        && isSuperAdmin()
+        && isValidMarketingPackage(incoming(), packageId)
+        && incoming().id == existing().id
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'category', 'name', 'monthlyFeeDisplay', 'billingNote',
+          'summary', 'popular', 'orderIndex', 'updatedAt'
+        ]);
+      allow delete: if isValidId(packageId) && isSuperAdmin();
+    }
+
+    // Public Agency Settings Dataset
+    match /site_settings/{settingKey} {
+      allow get: if isValidId(settingKey);
+      allow list: if isSuperAdmin();
+      allow create: if isValidId(settingKey)
+        && isSuperAdmin()
+        && isValidSiteSetting(incoming(), settingKey)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(settingKey)
+        && isSuperAdmin()
+        && isValidSiteSetting(incoming(), settingKey)
+        && incoming().key == existing().key
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'companyName', 'slogan', 'email', 'whatsappDisplay', 'location', 'updatedAt'
+        ]);
+      allow delete: if isValidId(settingKey) && isSuperAdmin();
+    }
+  }
+}

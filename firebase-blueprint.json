@@ -1,0 +1,389 @@
+{
+  "entities": {
+    "UserPublicDoc": {
+      "title": "UserPublicDoc",
+      "description": "Non-PII public website visitor account profile without role escalation fields.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "businessName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "suspended"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["uid", "displayName", "businessName", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for authenticated public visitor accounts.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["google", "email"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["uid", "email", "provider", "updatedAt"]
+    },
+    "AdminDirectoryEntry": {
+      "title": "AdminDirectoryEntry",
+      "description": "Strictly protected Super Admin registry entry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["super_admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "LeadInquiry": {
+      "title": "LeadInquiry",
+      "description": "Customer lead, audit, or consultation inquiry stored persistently in Firestore.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "referenceId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["contact_form", "free_audit", "free_consultation", "custom_inquiry", "other_form"]
+        },
+        "formSlug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "businessName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "phoneNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "industry": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "city": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "service": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "challenge": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1500
+        },
+        "monthlyBudget": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "message": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1500
+        },
+        "landingPage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "utmSource": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "utmMedium": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "utmCampaign": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Qualified", "Meeting Scheduled", "Converted", "Not Interested", "Spam"]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "submittedByUid": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "referenceId",
+        "sourceType",
+        "formSlug",
+        "fullName",
+        "businessName",
+        "email",
+        "phoneNumber",
+        "industry",
+        "city",
+        "country",
+        "service",
+        "challenge",
+        "monthlyBudget",
+        "message",
+        "landingPage",
+        "utmSource",
+        "utmMedium",
+        "utmCampaign",
+        "status",
+        "notes",
+        "archived",
+        "submittedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MarketingPackageDoc": {
+      "title": "MarketingPackageDoc",
+      "description": "Public Pakistan marketing package tier stored in Firestore dataset.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["meta", "google", "bundle"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "monthlyFeeDisplay": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "billingNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "popular": {
+          "type": "boolean"
+        },
+        "orderIndex": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["id", "category", "name", "monthlyFeeDisplay", "billingNote", "summary", "popular", "orderIndex", "updatedAt"]
+    },
+    "SiteSettingDoc": {
+      "title": "SiteSettingDoc",
+      "description": "Public agency configuration dataset snapshot.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "slogan": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "whatsappDisplay": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "location": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["key", "companyName", "slogan", "email", "whatsappDisplay", "location", "updatedAt"]
+    },
+    "ConnectionHealth": {
+      "title": "ConnectionHealth",
+      "description": "Read-only connection check document.",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        }
+      },
+      "required": ["ok"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicDoc" },
+      "description": "Non-PII public user document isolated from private info."
+    },
+    "/users/{userId}/private/{infoId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Split collection containing visitor email PII restricted strictly to owner and verified Super Admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminDirectoryEntry" },
+      "description": "Super Admin role directory strictly locked to verified owner emails."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/LeadInquiry" },
+      "description": "Customer leads, audits, and consultation inquiries isolated for Super Admin CRM access."
+    },
+    "/site_packages/{packageId}": {
+      "schema": { "$ref": "#/entities/MarketingPackageDoc" },
+      "description": "Pakistan Meta, Google, and Bundle service package dataset."
+    },
+    "/site_settings/{settingKey}": {
+      "schema": { "$ref": "#/entities/SiteSettingDoc" },
+      "description": "Public agency configuration dataset synced from Admin."
+    },
+    "/test/connection": {
+      "schema": { "$ref": "#/entities/ConnectionHealth" },
+      "description": "Startup Firestore connectivity probe document."
+    }
+  }
+}

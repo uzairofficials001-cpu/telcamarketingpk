@@ -1,0 +1,630 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-obsidian: #0D0E10;
+    --bg-charcoal: #15171A;
+    --bg-elevated: #1C1F24;
+    --bg-ivory: #F3EFE7;
+    --ink-ivory: #F3EFE7;
+    --ink-obsidian: #0D0E10;
+    --ink-muted: #9C978E;
+    --ink-muted-dark: #54504A;
+    --accent-champagne: #C9B99B;
+    --accent-lime: #C8F35B;
+    --border-dark: #26292E;
+    --border-ivory: #DDD6C9;
+    --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-body);
+    background-color: var(--bg-obsidian);
+    color: var(--ink-ivory);
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Controlled CMS spacing & motion presets (scoped to public website) */
+[data-public-site][data-spacing='compact'] main section:not(#home) {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+[data-public-site][data-spacing='comfortable'] main section:not(#home) {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+[data-public-site][data-motion='reduced'] *,
+[data-public-site][data-motion='reduced'] *::before,
+[data-public-site][data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums-clean {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle editorial link underline */
+.editorial-link {
+  position: relative;
+}
+.editorial-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.editorial-link:hover::after,
+.editorial-link[data-active='true']::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Smooth WhatsApp floating motion-graphic keyframes (compositor-friendly) */
+@keyframes wa-wave-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.58;
+  }
+  70% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+@keyframes wa-dash-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.wa-wave-ring {
+  animation: wa-wave-ring 2.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.wa-wave-ring-delayed {
+  animation: wa-wave-ring 2.9s cubic-bezier(0.16, 1, 0.3, 1) 1.45s infinite;
+}
+
+.wa-dash-flow {
+  animation: wa-dash-flow 1.4s linear infinite;
+}
+
+/* Botpress bottom-left webchat launcher & soft motion graphics */
+@keyframes bp-wave-bar {
+  0%, 100% {
+    transform: scaleY(0.45);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.bp-wave-bar-1 {
+  transform-origin: center bottom;
+  animation: bp-wave-bar 1.35s ease-in-out infinite;
+}
+.bp-wave-bar-2 {
+  transform-origin: center bottom;
+  animation: bp-wave-bar 1.35s ease-in-out 0.22s infinite;
+}
+.bp-wave-bar-3 {
+  transform-origin: center bottom;
+  animation: bp-wave-bar 1.35s ease-in-out 0.44s infinite;
+}
+.bp-wave-bar-4 {
+  transform-origin: center bottom;
+  animation: bp-wave-bar 1.35s ease-in-out 0.66s infinite;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left {
+  --vdk-bubble-width: 288px;
+  --vdk-bubble-height: 348px;
+  --webchat-bubble-width: 288px;
+  --webchat-bubble-height: 348px;
+  --vdk-header-height: 48px;
+  --webchat-header-height: 48px;
+  --vdk-accent: #C8F35B;
+  --webchat-color-accent: #C8F35B;
+  --vdk-accent-contrast: #0D0E10;
+  --webchat-color-text-on-accent: #0D0E10;
+  --vdk-accent-icon: #0D0E10;
+  --webchat-color-icon-on-accent: #0D0E10;
+  --vdk-bg: #0D0E10;
+  --webchat-color-surface-default: #0D0E10;
+  --vdk-transcript-bg: #0D0E10;
+  --webchat-transcript-background: #0D0E10;
+  --vdk-surface: #15171A;
+  --webchat-color-surface-subtle: #15171A;
+  --vdk-surface-2: #1E2126;
+  --webchat-color-surface-strong: #1E2126;
+  --vdk-text: #F3EFE7;
+  --webchat-color-text-default: #F3EFE7;
+  --vdk-muted: #9C978E;
+  --webchat-color-text-muted: #9C978E;
+  --vdk-border: #26292E;
+  --webchat-color-border-default: #26292E;
+  --vdk-border-strong: #32363E;
+  --webchat-color-border-strong: #32363E;
+  --vdk-link: #C8F35B;
+  --webchat-color-link: #C8F35B;
+  --vdk-composer-surface: #15171A;
+  --webchat-composer-background: #15171A;
+  left: 16px;
+  bottom: 16px;
+  right: auto;
+  z-index: 45;
+  transition: opacity 0.22s ease;
+}
+
+@media (min-width: 640px) {
+  .vdk-edge.vdk-edge-mode-bubble.vdk-edge-left {
+    left: 24px;
+    bottom: 24px;
+  }
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left.vdk-edge-open {
+  z-index: 2147480000;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-launcher {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  background: radial-gradient(circle at center, #1F2430 0%, #0D0E10 76%);
+  color: #C8F35B;
+  border: 1.5px solid rgba(200, 243, 91, 0.58);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(12px);
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease;
+}
+
+@media (min-width: 640px) {
+  .vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-launcher {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-launcher:hover {
+  transform: scale(1.06);
+  background: radial-gradient(circle at center, #252B3A 0%, #15171A 76%);
+  border-color: #C8F35B;
+  box-shadow: 0 18px 46px rgba(200, 243, 91, 0.22);
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-launcher:active {
+  transform: scale(0.95);
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-launcher .vdk-edge-launcher-icon {
+  position: relative;
+  z-index: 2;
+  color: #C8F35B;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-launcher:hover .vdk-edge-launcher-icon,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-launcher:hover .vdk-edge-launcher-image {
+  transform: scale(1.08);
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-launcher .vdk-edge-launcher-image {
+  position: relative;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 0;
+  background: transparent;
+  pointer-events: none;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  .vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-launcher .vdk-edge-launcher-image {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Telca Marketing premium dark minimal chat panel & internal polish */
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-panel,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left.vdk-edge-open .vdk-edge-panel {
+  width: min(288px, calc(100vw - 32px)) !important;
+  height: min(348px, calc(100dvh - 108px)) !important;
+  max-width: 288px !important;
+  max-height: 348px !important;
+  border-radius: 18px !important;
+  background: #0D0E10 !important;
+  border: 1px solid #26292E !important;
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.03) !important;
+  color: #F3EFE7 !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-header {
+  min-height: 48px !important;
+  padding: 8px 12px !important;
+  background: rgba(13, 14, 16, 0.96) !important;
+  border-bottom: 1px solid #22252B !important;
+  border-radius: 18px 18px 0 0 !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-header-main,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left.vdk-edge-state-welcome .vdk-edge-header-main {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-header .vdk-edge-avatar {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(200, 243, 91, 0.45) !important;
+  background: #15171A !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-title {
+  font-family: var(--font-display) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  color: #F3EFE7 !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-header-actions > .vdk-edge-icon-button {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 8px !important;
+  color: #9C978E !important;
+  transition: color 0.18s ease, background-color 0.18s ease !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-header-actions > .vdk-edge-icon-button:hover {
+  color: #C8F35B !important;
+  background: #1C1F24 !important;
+}
+
+/* Remove duplicate assistant branding and unnecessary labels */
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-subtitle,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-welcome-agent,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-footer-sender,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-composer-footer,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-disclaimer {
+  display: none !important;
+}
+
+/* Transcript & welcome message spacing */
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-messages {
+  background: #0D0E10 !important;
+  padding: 52px 10px 58px !important;
+  gap: 6px !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-welcome {
+  width: 100% !important;
+  padding: 4px 2px !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-welcome-message {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.42 !important;
+  color: #F3EFE7 !important;
+}
+
+/* Compact message bubbles & clean reply typography (single padding/border, zero double-nesting) */
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left.vdk-edge-message-presentation .vdk-edge-messages {
+  gap: 6px !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-row .vdk-edge-md,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-row .vdk-edge-text {
+  font-size: 12px !important;
+  line-height: 1.42 !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-row .vdk-edge-md p:not(:last-child) {
+  margin-bottom: 5px !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-row .vdk-edge-md h1,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-row .vdk-edge-md h2,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-row .vdk-edge-md h3 {
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  margin: 4px 0 !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-row .vdk-edge-md ul,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-row .vdk-edge-md ol {
+  padding-left: 16px !important;
+  margin: 4px 0 !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-bot .vdk-edge-bubble {
+  background: #15171A !important;
+  color: #F3EFE7 !important;
+  border: 1px solid #26292E !important;
+  border-radius: 12px 12px 12px 4px !important;
+  padding: 7px 10px !important;
+  max-width: 88% !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-user .vdk-edge-bubble {
+  background: #C8F35B !important;
+  color: #0D0E10 !important;
+  border: none !important;
+  font-weight: 500 !important;
+  border-radius: 12px 12px 4px 12px !important;
+  padding: 7px 10px !important;
+  max-width: 85% !important;
+  box-shadow: 0 3px 12px rgba(200, 243, 91, 0.14) !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-bubble > .vdk-edge-md,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-bubble > .vdk-edge-text {
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-message-actions {
+  min-height: 0 !important;
+  margin: 2px 0 2px !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-message-action {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-starter,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-choice {
+  margin-inline: 0 !important;
+  width: 100% !important;
+  min-height: 30px !important;
+  background: #15171A !important;
+  border: 1px solid #26292E !important;
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
+  font-size: 11.5px !important;
+  line-height: 1.35 !important;
+  color: #F3EFE7 !important;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-starter:hover,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-choice:hover {
+  background: #1C1F24 !important;
+  border-color: #C8F35B !important;
+  color: #C8F35B !important;
+}
+
+/* Slimmer compact chat input box (composer) & send button */
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-composer-dock {
+  --webchat-composer-fade: 10px;
+  --webchat-composer-dock-height: 52px;
+  --vdk-composer-dock-height: 52px;
+  padding-top: 10px !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-composer {
+  min-height: 36px !important;
+  margin: 0 10px 8px !important;
+  border-radius: 12px !important;
+  background: #15171A !important;
+  border: 1px solid #2A2E35 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-composer:focus-within {
+  border-color: rgba(200, 243, 91, 0.65) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(200, 243, 91, 0.18) !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-composer-controls {
+  min-height: 36px !important;
+  padding: 3px 5px 3px 8px !important;
+  column-gap: 3px !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-composer-button {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 7px !important;
+  color: #9C978E !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-composer-button svg,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-voice-main svg,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-voice-close svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-composer-button:hover {
+  color: #F3EFE7 !important;
+  background: #22252B !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-voice-control {
+  --webchat-voice-size: 28px !important;
+  height: 28px !important;
+  margin-inline-end: 2px !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-voice-main,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-voice-close {
+  height: 28px !important;
+  width: 28px !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-input {
+  min-height: 28px !important;
+  max-height: 76px !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  padding: 4px 4px 4px 2px !important;
+  color: #F3EFE7 !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-input::placeholder {
+  color: #827D74 !important;
+  font-size: 12px !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-send {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  background: #C8F35B !important;
+  color: #0D0E10 !important;
+  transition: transform 0.15s ease, background-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-send svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-send:not(:disabled):hover {
+  background: #d7fa7a !important;
+  box-shadow: 0 4px 12px rgba(200, 243, 91, 0.28) !important;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-send:disabled {
+  background: #23272D !important;
+  color: #6B675F !important;
+}
+
+@media (max-width: 480px) {
+  .vdk-edge.vdk-edge-mode-bubble.vdk-edge-left.vdk-edge-open {
+    left: 12px !important;
+    bottom: 12px !important;
+    right: auto !important;
+  }
+
+  .vdk-edge.vdk-edge-mode-bubble.vdk-edge-left.vdk-edge-open .vdk-edge-panel {
+    width: min(284px, calc(100vw - 24px)) !important;
+    height: min(330px, calc(100dvh - 98px)) !important;
+    max-width: 284px !important;
+    max-height: 330px !important;
+    border-radius: 16px !important;
+  }
+}
+
+.bp-launcher-motion-layer {
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bp-launcher-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  border-radius: 9999px;
+  border: 1px solid #2E3238;
+  background: rgba(13, 14, 16, 0.96);
+  padding: 6px 12px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: #F3EFE7;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.bp-launcher-tooltip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #C8F35B;
+  box-shadow: 0 0 8px #C8F35B;
+  flex-shrink: 0;
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-launcher:hover .bp-launcher-tooltip,
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left .vdk-edge-launcher:focus-visible .bp-launcher-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.vdk-edge.vdk-edge-mode-bubble.vdk-edge-left.vdk-edge-open .bp-launcher-tooltip {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
